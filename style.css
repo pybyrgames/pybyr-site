@@ -1,21 +1,82 @@
-:root { color-scheme: dark; }
+/* Pybyr Games: brand tokens from the Pybyr modular brand kit (05_brand_tokens). */
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --pybyr-slate-deep: #0F1616;
+  --pybyr-slate-surface: #121617;
+  --pybyr-bone-white: #EFECE6;
+  --pybyr-burnished-brass: #B59145;
+  --pybyr-font-heading: "Montserrat", system-ui, sans-serif;
+  --pybyr-font-body: "Inter", system-ui, sans-serif;
+  --muted: #a9a59d;
+  --rule: #2a3131;
+}
 * { box-sizing: border-box; }
-html { background: #1e2329; }
+html { background: var(--pybyr-slate-surface); }
 body {
-  margin: 0 auto;
-  max-width: 40rem;
+  margin: 0;
   min-height: 100vh;
-  padding: 4rem 1.5rem 2rem;
   display: flex;
   flex-direction: column;
-  color: #d5dbe1;
-  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--pybyr-bone-white);
+  font: 1.0625rem/1.65 var(--pybyr-font-body);
 }
-main { flex: 1; }
-h1 { margin: 0 0 0.5rem; font-size: 2.25rem; font-weight: 600; color: #f1f4f7; letter-spacing: 0.01em; }
-h2 { margin: 2.5rem 0 0.5rem; font-size: 1.125rem; font-weight: 600; color: #f1f4f7; }
-.lede { font-size: 1.25rem; color: #aab4be; margin-top: 0; }
-a { color: #8fb8de; text-decoration: none; border-bottom: 1px solid #3c4a58; }
-a:hover, a:focus { color: #b5d2ee; border-bottom-color: #8fb8de; }
-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid #333c46; font-size: 0.875rem; color: #7d8894; }
+h1, h2 { font-family: var(--pybyr-font-heading); color: var(--pybyr-bone-white); }
+a { color: var(--pybyr-burnished-brass); text-decoration: none; border-bottom: 1px solid rgba(181, 145, 69, 0.4); }
+a:hover, a:focus-visible { color: #d0ad62; border-bottom-color: var(--pybyr-burnished-brass); }
+a:focus-visible { outline: 2px solid var(--pybyr-burnished-brass); outline-offset: 3px; }
+
+/* Home: full-bleed architectural plate, logo in the open right-hand space. */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4rem 8vw;
+  background:
+    linear-gradient(90deg, rgba(18, 22, 23, 0) 35%, rgba(18, 22, 23, 0.55) 100%),
+    url("assets/img/hero-1920.jpg") left center / cover no-repeat,
+    var(--pybyr-slate-surface);
+  background:
+    linear-gradient(90deg, rgba(18, 22, 23, 0) 35%, rgba(18, 22, 23, 0.55) 100%),
+    image-set(url("assets/img/hero-1920.webp") type("image/webp"), url("assets/img/hero-1920.jpg") type("image/jpeg")) left center / cover no-repeat,
+    var(--pybyr-slate-surface);
+}
+.hero__content { width: min(30rem, 100%); text-align: center; }
+.hero__logo { margin: 0 0 2rem; line-height: 0; }
+.hero__logo img { width: min(18rem, 70vw); height: auto; }
+.lede { margin: 0 0 1.25rem; font-size: 1.125rem; color: var(--muted); letter-spacing: 0.01em; }
+.contact { margin: 0; font-family: var(--pybyr-font-heading); font-weight: 500; letter-spacing: 0.04em; }
+
+footer {
+  padding: 1.25rem 8vw 1.5rem;
+  border-top: 1px solid var(--rule);
+  background: var(--pybyr-slate-deep);
+  font-size: 0.8125rem;
+  color: #858178;
+}
+footer p { margin: 0.25rem 0; }
+
+@media (max-width: 760px) {
+  .hero {
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background:
+      linear-gradient(180deg, rgba(18, 22, 23, 0.35) 0%, rgba(18, 22, 23, 0.8) 100%),
+      url("assets/img/hero-960.webp") 30% center / cover no-repeat,
+      var(--pybyr-slate-surface);
+  }
+  footer { padding: 1.25rem 1.5rem; }
+}
+
+/* Text pages (privacy policy). */
+body.page main { flex: 1; width: 100%; max-width: 42rem; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
+body.page main h1 { margin: 0 0 0.5rem; font-size: 2rem; font-weight: 600; letter-spacing: 0.01em; }
+body.page main h2 { margin: 2.25rem 0 0.5rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.02em; color: var(--pybyr-burnished-brass); }
+body.page .lede { font-size: 1.125rem; margin-top: 0; }
+.page-nav { max-width: 42rem; margin: 0 auto; width: 100%; padding: 1.5rem 1.5rem 0; }
+.page-nav a { border: 0; line-height: 0; display: inline-block; }
+.page-nav img { height: 2.5rem; width: auto; }
 ul { padding-left: 1.25rem; }
